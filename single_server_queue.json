@@ -1,0 +1,32 @@
+{
+"places": [
+{"name": "Buffer", "tokens": 0},
+{"name": "ServerIdle", "tokens": 1},
+{"name": "ServerBusy", "tokens": 0}
+],
+"transitions": [
+{
+"name": "Arrival",
+"delay": 2,
+"inputs": [],
+"outputs": [{"place": "Buffer", "weight": 1}]
+},
+{
+"name": "StartService",
+"delay": 0,
+"inputs": [
+{"place": "Buffer", "weight": 1},
+{"place": "ServerIdle", "weight": 1}
+],
+"outputs": [{"place": "ServerBusy", "weight": 1}]
+},
+{
+"name": "FinishService",
+"delay": 3,
+"inputs": [{"place": "ServerBusy", "weight": 1}],
+"outputs": [
+{"place": "ServerIdle", "weight": 1}
+]
+}
+]
+}

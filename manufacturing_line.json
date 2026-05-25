@@ -1,0 +1,47 @@
+{
+  "places": [
+    {"name": "RawMaterials", "tokens": 0},
+    {"name": "WorkstationIdle", "tokens": 2},
+    {"name": "InAssembly", "tokens": 0},
+    {"name": "QualityCheck", "tokens": 0},
+    {"name": "CheckedGoods", "tokens": 0},
+    {"name": "FinishedGoods", "tokens": 0}
+  ],
+  "transitions": [
+    {
+      "name": "SupplyParts",
+      "delay": 3,
+      "inputs": [],
+      "outputs": [{"place": "RawMaterials", "weight": 2}]
+    },
+    {
+      "name": "StartAssembly",
+      "delay": 0,
+      "inputs": [
+        {"place": "RawMaterials", "weight": 2},
+        {"place": "WorkstationIdle", "weight": 1}
+      ],
+      "outputs": [{"place": "InAssembly", "weight": 1}]
+    },
+    {
+      "name": "FinishAssembly",
+      "delay": 4,
+      "inputs": [{"place": "InAssembly", "weight": 1}],
+      "outputs": [{"place": "QualityCheck", "weight": 1}]
+    },
+    {
+      "name": "QC",
+      "delay": 1,
+      "inputs": [{"place": "QualityCheck", "weight": 1}],
+      "outputs": [{"place": "CheckedGoods", "weight": 1}]
+    },
+    {
+      "name": "Package",
+      "delay": 1,
+      "inputs": [
+        {"place": "CheckedGoods", "weight": 1}
+      ],
+      "outputs": [{"place": "FinishedGoods", "weight": 1}, {"place": "WorkstationIdle", "weight": 1}]
+    }
+  ]
+}

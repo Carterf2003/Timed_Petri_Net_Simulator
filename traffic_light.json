@@ -1,0 +1,27 @@
+{
+  "places": [
+    {"name": "Green", "tokens": 1},
+    {"name": "Yellow", "tokens": 0},
+    {"name": "Red", "tokens": 0}
+  ],
+  "transitions": [
+    {
+      "name": "G_to_Y",
+      "delay": 10,
+      "inputs": [{"place": "Green", "weight": 1}],
+      "outputs": [{"place": "Yellow", "weight": 1}]
+    },
+    {
+      "name": "Y_to_R",
+      "delay": 3,
+      "inputs": [{"place": "Yellow", "weight": 1}],
+      "outputs": [{"place": "Red", "weight": 1}]
+    },
+    {
+      "name": "R_to_G",
+      "delay": 12,
+      "inputs": [{"place": "Red", "weight": 1}],
+      "outputs": [{"place": "Green", "weight": 1}]
+    }
+  ]
+}
